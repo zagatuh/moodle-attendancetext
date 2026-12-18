@@ -1,37 +1,61 @@
-Texto dinamico + frequencia para Moodle Custom Certificate 5.2
+# Texto dinâmico + frequência
 
-Plugin type: customcertelement
-Plugin folder: attendancetext
-Component: customcertelement_attendancetext
+Plugin complementar para o Moodle Custom Certificate 5.2 que permite inserir textos com informações dinâmicas do usuário, curso e frequência do Attendance em um único elemento.
 
-Requisitos declarados:
-- mod_customcert >= 2026042019 (Custom Certificate 5.2.14)
-- mod_attendance >= 2026042100
+## Requisitos
 
-Instalacao: envie o ZIP em Administracao do site > Plugins > Instalar plugins. O Moodle deve reconhecer o tipo Certificate elements/customcertelement. Se o instalador nao reconhecer subplugins, a pasta attendancetext deve ser colocada em moodle/mod/customcert/element/ e a instalacao concluida em Administracao do site > Notificacoes.
+- Moodle com Custom Certificate 5.2.14 ou superior.
+- `mod_customcert >= 2026042019`.
+- `mod_attendance >= 2026042100`.
 
-Adicione o elemento "Texto dinamico + frequencia" no modelo e escreva um paragrafo completo.
+## Instalação
 
-Placeholders:
-{user:firstname}
-{user:lastname}
-{user:fullname}
-{user:email}
-{user:username}
-{course:fullname}
-{course:shortname}
-{coursefield:shortname_do_campo}
-{course:startdate}
-{course:enddate}
-{attendance:percentage}
-{attendance:percentage_all}
+1. Acesse **Administração do site → Plugins → Instalar plugins**.
+2. Envie o arquivo ZIP.
+3. Acesse **Administração do site → Notificações** para concluir.
 
-Os placeholders {course:startdate} e {course:enddate} usam as datas de início e término cadastradas nas configurações do curso e são formatados numericamente como DD/MM/AAAA (por exemplo, 06/04/2026). Se uma data não estiver configurada, o campo fica vazio; use {course:enddate|data final não informada} para definir um texto alternativo.
+## Utilização
 
-O token attendance:percentage calcula pontos/maximo de pontos das sessoes ja registradas (taken sessions), agregando todas as atividades Presenca do curso. O token attendance:percentage_all usa o maximo de pontos de todas as sessoes, inclusive as que ainda nao foram registradas. O cálculo considera os pontos e os grupos de cada atividade conforme a API do Attendance.
+Adicione o elemento **Texto dinâmico + frequência** ao modelo do certificado e insira o texto desejado utilizando os placeholders disponíveis.
 
-O placeholder {coursefield:shortname_do_campo} consulta um campo personalizado do curso usando o shortname configurado em Administração do site > Cursos > Campos personalizados do curso.
+## Placeholders
 
-Se o curso não tiver Attendance ou não houver sessões computáveis, o valor padrão será "Não apurado". Também é possível definir alternativa, por exemplo {attendance:percentage|Não informado}.
+| Placeholder | Descrição |
+|---|---|
+| `{user:fullname}` | Nome completo |
+| `{user:firstname}` | Primeiro nome |
+| `{user:lastname}` | Sobrenome |
+| `{user:email}` | E-mail |
+| `{user:username}` | Nome de usuário |
+| `{course:fullname}` | Nome do curso |
+| `{course:shortname}` | Nome curto do curso |
+| `{coursefield:shortname}` | Campo personalizado do curso |
+| `{course:startdate}` | Data inicial |
+| `{course:enddate}` | Data final |
+| `{attendance:percentage}` | Frequência das sessões registradas |
+| `{attendance:percentage_all}` | Frequência considerando todas as sessões |
 
-Nota: trata-se de um complemento experimental preparado para as versões informadas. Foi feita validação sintática PHP local; a integração precisa ser testada no Moodle de destino com um curso e aluno de teste antes de usar em certificados oficiais. O preview do editor mantém os placeholders literais; a substituição ocorre na geração do PDF para um aluno.
+As datas são exibidas no formato **DD/MM/AAAA**. Campos sem valor podem utilizar textos alternativos com `|`, como `{course:enddate|Não informado}`.
+
+## Frequência
+
+O percentual é calculado com base nos pontos obtidos e possíveis nas sessões do Attendance. Caso não existam sessões computáveis, o resultado padrão será `Não apurado`.
+
+## Formatação
+
+O elemento aceita HTML, permitindo utilizar negrito, itálico e outras formatações.
+
+Exemplo:
+
+```html
+<b>{user:fullname}</b>
+<i>{course:fullname}</i>
+```
+
+## Observações
+
+Os placeholders são substituídos durante a geração do PDF. O plugin é experimental e deve ser testado antes de sua utilização em certificados oficiais.
+
+## Licença
+
+GNU General Public License (GPL).
